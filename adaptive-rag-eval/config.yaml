@@ -1,0 +1,103 @@
+# Adaptive RAG Evaluation & Retrieval Optimization
+# Configuration file
+
+project:
+  name: "Adaptive RAG Evaluation & Retrieval Optimization"
+  version: "1.0.0"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  # Sample dataset: will be auto-generated if not present
+  dataset_name: "ecommerce_health_qa"
+  num_questions: 50
+
+embedding:
+  model_name: "shibing624/text2vec-base-chinese"  # Chinese S-BERT equivalent
+  dimension: 768
+  device: "cpu"  # "cuda" if GPU available
+
+llm:
+  # Use a local or API-based LLM for generation & eval
+  provider: "mock"  # "openai" | "mock" | "local"
+  model_name: "gpt-3.5-turbo"
+  temperature: 0.1
+  max_tokens: 512
+  # For mock mode, we use template-based generation to avoid API dependency
+
+retrieval:
+  top_k: 20  # initial retrieval top-k before rerank
+  hybrid:
+    bm25_weight: 0.5
+    dense_weight: 0.5
+    fusion_method: "rrf"  # "rrf" (Reciprocal Rank Fusion) | "weighted_score"
+    rrf_k: 60
+
+reranker:
+  enabled: true
+  model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  top_n: 5  # final top-n after rerank
+  device: "cpu"
+
+query_rewrite:
+  enabled: true
+  method: "llm"  # "llm" | "rule_based" | "hyde"
+  # For mock/rule-based: expand synonyms, decompose complex queries
+  num_rewrites: 1
+
+chunking:
+  strategies:
+    - name: "fixed_size"
+      chunk_size: 256
+      chunk_overlap: 50
+    - name: "fixed_size"
+      chunk_size: 512
+      chunk_overlap: 100
+    - name: "sentence"
+      chunk_size: 3
+      chunk_overlap: 1
+    - name: "semantic"
+      threshold: 0.7
+      min_chunk_size: 100
+    - name: "recursive"
+      chunk_size: 512
+      chunk_overlap: 50
+
+evaluation:
+  metrics:
+    - "recall_at_k"
+    - "mrr"
+    - "ndcg"
+    - "faithfulness"
+    - "answer_relevancy"
+  k_values: [1, 3, 5, 10]
+  output_dir: "experiments/results"
+
+ablation:
+  # Each experiment toggles a component
+  experiments:
+    - name: "dense_only"
+      bm25: false
+      dense: true
+      reranker: false
+      query_rewrite: false
+    - name: "bm25_only"
+      bm25: true
+      dense: false
+      reranker: false
+      query_rewrite: false
+    - name: "hybrid_no_rerank"
+      bm25: true
+      dense: true
+      reranker: false
+      query_rewrite: false
+    - name: "hybrid_rerank"
+      bm25: true
+      dense: true
+      reranker: true
+      query_rewrite: false
+    - name: "hybrid_rerank_qr"
+      bm25: true
+      dense: true
+      reranker: true
+      query_rewrite: true

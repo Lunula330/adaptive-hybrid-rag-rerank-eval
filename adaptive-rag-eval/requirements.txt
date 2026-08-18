@@ -1,0 +1,31 @@
+# Core RAG framework
+llama-index>=0.10.0
+llama-index-retrievers-bm25>=0.1.0
+llama-index-postprocessor-cross-encoder-rerank>=0.1.0
+
+# Embeddings & LLMs
+sentence-transformers>=2.2.0
+transformers>=4.36.0
+torch>=2.0.0
+
+# Vector store
+faiss-cpu>=1.7.4
+chromadb>=0.4.0
+
+# BM25: built-in implementation, no external dependency required
+# (rank_bm25 optional, can be installed for reference)
+
+# Evaluation
+ragas>=0.1.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Utilities
+tqdm>=4.65.0
+pyyaml>=6.0
+jieba>=0.42.1
+nltk>=3.8
+
+# Optional: OpenAI API for LLM-based eval (can use local model)
+openai>=1.0.0

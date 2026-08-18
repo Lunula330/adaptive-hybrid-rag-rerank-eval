@@ -1,0 +1,6 @@
+﻿experiment,chunker,chunker_config,num_chunks,elapsed_seconds,Recall@1,Recall@3,Recall@5,Recall@10,MRR,NDCG@5,NDCG@10,num_queries,Faithfulness,Answer Relevancy
+Chunk-Fixed-256,fixed_size,"{""chunk_size"": 256, ""chunk_overlap"": 50}",48,0.09,0.7188,0.9271,0.9375,0.9375,0.8854,0.8848,0.8848,48,0.0,0.0
+Chunk-Fixed-512,fixed_size,"{""chunk_size"": 512, ""chunk_overlap"": 100}",25,0.11,0.7396,0.9167,0.9167,0.9167,0.9132,0.8842,0.8842,48,0.0,0.0
+Chunk-Sentence-3,sentence,"{""chunk_size"": 3, ""chunk_overlap"": 1}",118,0.07,0.7083,0.8854,0.9167,0.9167,0.8941,0.859,0.859,48,0.0,0.0
+Chunk-Semantic,semantic,"{""threshold"": 0.7, ""min_chunk_size"": 100}",73,0.07,0.6771,0.875,0.9062,0.9062,0.8594,0.8437,0.8437,48,0.0,0.0
+Chunk-Recursive,recursive,"{""chunk_size"": 512, ""chunk_overlap"": 50}",25,0.12,0.7396,0.9167,0.9167,0.9167,0.9132,0.8842,0.8842,48,0.0,0.0
