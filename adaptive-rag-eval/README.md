@@ -256,26 +256,4 @@ adaptive-rag-eval/
 4. **完整评测闭环**：从检索到生成，5 项指标全覆盖
 5. **无 GPU 可运行**：所有模块均有 fallback 实现，CPU 环境可完整跑通实验
 
-## 简历项目描述
 
-```
-Adaptive RAG Evaluation & Retrieval Optimization｜Github
-基于开源 RAG 框架二次开发，实现 BM25 + 稠密 Embedding Hybrid 混合检索（支持 RRF 与加权分数融合），
-集成 Cross-BERT Reranker 重排序模块与 Query Rewrite 查询改写（规则/LLM/HyDE 三种策略）；
-对比 Fixed/Sentence/Semantic/Recursive 四种 Chunk 分片策略。
-构建电商健康领域评测集（25 篇文档 + 48 查询），使用 Recall@K、MRR、NDCG、Faithfulness、
-Answer Relevancy 五项指标完成 5 组消融实验，验证 Hybrid 方案在 MRR（+7.7%）和 NDCG@5（+4.6%）
-上相对 BM25 基线的显著提升，输出实验报告与对比表格。
-```
-
-## 面试话术参考
-
-> "线上业务我做过 S-BERT 语义召回，业余时间我基于开源 RAG 框架完整做了一个检索优化项目。
-> 我对比了 BM25、稠密检索、Hybrid 混合检索，加了 Cross-Encoder Reranker 和 Query Rewrite，
-> 用 Recall@K、MRR、NDCG 做了完整的消融实验。结论是 Hybrid + Reranker 效果最优，
-> MRR 比纯 BM25 提升了 7.7%。这个项目让我对检索全链路有了更系统的理解，
-> 也能和线上的语义召回工作串起来讲。"
-
-## License
-
-MIT
